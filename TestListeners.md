@@ -1,12 +1,27 @@
 ## What is a TestListener?
-A TestListener provides the mean of extending or integrating additional functionality during the course of a test run.  For instance, that extended functionality may include writing test results to third applications (e.g., TestRail, TargetProcess, etc.), writing results to a database or file system or sending notification emails.  Multiple TestListeners can be attached or registered for concurrent execution.  The TestListener capabilities are well suited for a CI/CD architecture.
+A TestListener provides the mean of extending or integrating additional functionality during the course of a test run.  For instance, that extended functionality may include writing test results to third hosted applications (e.g., TestRail, TargetProcess, etc.), writing results to a database or file system or sending test run notification emails.  Multiple TestListeners can be attached or registered for concurrent execution.  The TestListener capabilities are well suited for a CI/CD architecture.
 
+## How does work?
+The TestListener architecture is based on the Observer design pattern where the Quintity runtime (the provider) notifies the observers (the TestListener mechanism) of test events during runtime execution.  Once notified, each custom listener (a .NET library assembly) processes the provided information accordingly.  
 
+## Implementing a Testlistener
+Implementing a TestListener requires three steps:
+Deploying the TestListener's service
+1. Installing the TestListenersService.
+1. Creating the TestListener (*.dll)
+1. Registering the TestListener
 
+### Installing the TestListenersService
+The TestListenersService (Quintity.TestFramework.TestListenersService) is an actual NetTcp bound WCF service installed by default as Windows service.  The WCF service can also be run within a console application (Quintity.TestFramework.TestListenersService.Host.exe) - be sure to stop the Windows service instance prior to launching.  Once a TestListener has been created, it will be registered with this service in order to be called during runtime execution.
 
-
-## Creating a TestListener
-
-
-## Adding TestListeners to a test run
+### Creating a TestListener
+1. Add a .NET Framework class library project to the Visual Studio solution.
+1. Add the Quintity.TestFramework.Core and Quintity.TestFramework.Runtime Nuget packages to the project.
+1. Add a new Class object to the project.
+1. Add using statement references to the two Quintity assemblies.
+1. Make the class public and derive the class from runtime library "TestListener" abstract base class.
+1. Using Intellisense, implement the inherited abstract class members.
+1. Build out TestListener, adding code to the appropriate event handlers to support the goal of the listener.  Some guidelines:
+    1.  Not all abstract methods may be used to support the listener implementation.  It is recommended that the "NoOperationAttribute" be added to the unused methods (particularly if the default methods still throw the "NotImplementedException"). This attribute caused the TestListenersService to bypass the marked up method
+### Adding TestListeners to a test run
 
