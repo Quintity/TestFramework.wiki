@@ -22,8 +22,8 @@ The TestListenersService (Quintity.TestFramework.TestListenersService) is an act
 1. Make the class public and derive the class from runtime library "TestListener" abstract base class.
 1. Using Intellisense, implement the inherited abstract class members.
 1. Build out TestListener, adding code to the appropriate event handlers to support the goal of the listener.  Some guidelines:
-    1.  Not all abstract methods may be used to support the listener implementation.  It is recommended that the "NoOperationAttribute" be added to the unused methods (particularly if the default methods still throw the "NotImplementedException"). This attribute caused the TestListenersService to bypass the marked up method
-    1.  A TestListener supports two constructors, an empty constructor and a constructor with a single dictionary argument: ` Dictionary<string,string> `
+    1.  Not all abstract methods may be used to support the listener implementation.  It is recommended that the "NoOperationAttribute" be added to the unused methods (particularly if the default methods still throw the "NotImplementedException"). The TestListenerService will bypass calls to methods marked accordingly.
+    1.  A TestListener supports two constructors, the default constructor and a constructor with a single dictionary argument: ` Dictionary<string,string> `
 ### Adding TestListeners to a test run
 
 
