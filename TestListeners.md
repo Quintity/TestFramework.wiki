@@ -132,8 +132,14 @@ namespace Quintity.TestFramework.SampleListeners
 ```
 
 ### Adding TestListeners to a test run
-The final step is to register the TestListener with the TestListenerService.  This is done by adding the listener to a test listener configuration file and passing that file to the runtime engine.   As previously cited, the TestListenerService can support multiple TestListeners concurrently.
-Sample TestRail listener:
+The final step is to register the TestListener with the TestListenerService.  This is done by adding the listener to a test listener configuration file and passing that file to the runtime engine.   As previously cited, the TestListenerService can support multiple TestListeners concurrently.  To add and configure a TestListener, do the following:
+1. Launch the TestEngineer.
+1. Select "Tools" main menu item and "Test Listeners Editor..." from the dropdown.  The editor will appear."
+1. Using the editor, open or create a configuration file (typically configuration files are placed in the TestConfigs folder.
+1. Add or modify the listener using the editor.
+1. Add the switch "/l" or "/L" pointing to the TestListener config file to the TestEngineer or TestRunner executable command line, for example " ` /l="[TestConfigs]\MyTestListeners.config" ` "
+
+Sample TestRail listener configuration:
 ``` xml
 <?xml version="1.0" encoding="utf-8"?>
 <TestListeners xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.datacontract.org/2004/07/Quintity.TestFramework.Runtime">
