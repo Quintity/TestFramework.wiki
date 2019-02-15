@@ -2,6 +2,6 @@
 * Architecture
     * Stuff
 * Documentation
-    * Deployment
+    * Installation and Configuration
     * Working with Test Listeners
    
