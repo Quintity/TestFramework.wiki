@@ -25,7 +25,7 @@ The TestListenersService (Quintity.TestFramework.TestListenersService) is an act
     1.  Not all abstract methods may be used to support the listener implementation.  It is recommended that the "NoOperationAttribute" be added to the unused methods (particularly if the default methods still throw the "NotImplementedException"). The TestListenerService will bypass calls to methods marked accordingly.
     1.  A TestListener supports two constructors, the default constructor and a constructor with a single dictionary argument: ` Dictionary<string,string> `
 
-```
+```c#
 using System.Threading;
 using System.Diagnostics;
 using System.Reflection;
