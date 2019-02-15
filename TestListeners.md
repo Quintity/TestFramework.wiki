@@ -23,8 +23,9 @@ The TestListenersService (Quintity.TestFramework.TestListenersService) is an act
 1. Using Intellisense, implement the inherited abstract class members.
 1. Build out TestListener, adding code to the appropriate event handlers to support the goal of the listener.  Some guidelines:
     1.  Not all abstract methods may be used to support the listener implementation.  It is recommended that the "NoOperationAttribute" be added to the unused methods (particularly if the default methods still throw the "NotImplementedException"). The TestListenerService will bypass calls to methods marked accordingly.
-    1.  A TestListener supports two constructors, the default constructor and a constructor with a single dictionary argument: ` Dictionary<string,string> `
+    1.  A TestListener supports two constructors, the default constructor and a constructor with a single dictionary argument: ` public SampleTestListener(Dictionary<string, string> args) `
 
+Example TestListener class:
 ```c#
 using System.Threading;
 using System.Diagnostics;
@@ -131,5 +132,36 @@ namespace Quintity.TestFramework.SampleListeners
 ```
 
 ### Adding TestListeners to a test run
-
-
+The final step is to register the TestListener with the TestListenerService.  This is done by adding the listener to a test listener configuration file and passing that file to the runtime engine.   As previously cited, the TestListenerService can support multiple TestListeners concurrently.
+Sample TestRail listener:
+``` xml
+<?xml version="1.0" encoding="utf-8"?>
+<TestListeners xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.datacontract.org/2004/07/Quintity.TestFramework.Runtime">
+  <TestListener>
+    <Name>TestRailListener</Name>
+    <Description>Updates hosted TestRail application with results.</Description>
+    <Status>Active</Status>
+    <OnFailure>Stop</OnFailure>
+    <Assembly>[TestListeners]\Quintity.TestFramework.TestListeners.TestRail.dll</Assembly>
+    <Type>Quintity.TestFramework.TestListeners.TestRail.TestRailListener</Type>
+    <Parameters xmlns:d3p1="http://schemas.microsoft.com/2003/10/Serialization/Arrays">
+      <d3p1:KeyValueOfstringstring>
+        <d3p1:Key>TestRailUrl</d3p1:Key>
+        <d3p1:Value>[TestRailUrl]</d3p1:Value>
+      </d3p1:KeyValueOfstringstring>
+      <d3p1:KeyValueOfstringstring>
+        <d3p1:Key>TestRailUser</d3p1:Key>
+        <d3p1:Value>[TestRailUser]</d3p1:Value>
+      </d3p1:KeyValueOfstringstring>
+      <d3p1:KeyValueOfstringstring>
+        <d3p1:Key>TestRailPassword</d3p1:Key>
+        <d3p1:Value>[TestRailPassword]</d3p1:Value>
+      </d3p1:KeyValueOfstringstring>
+      <d3p1:KeyValueOfstringstring>
+        <d3p1:Key>TestRailProject</d3p1:Key>
+        <d3p1:Value>[TestRailProject]</d3p1:Value>
+      </d3p1:KeyValueOfstringstring>
+    </Parameters>
+  </TestListener>
+</TestListeners>
+```
